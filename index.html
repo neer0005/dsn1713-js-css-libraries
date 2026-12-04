@@ -9,6 +9,18 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
 
   <!-- Add your libraries' stylesheet links here -->
+   <!-- hover.css library  -->
+  <link href="css/hover-min.css" rel="stylesheet">
+  <!-- swiperjs library  -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
+  <style>
+    /* 2. Define a width and height for the container */
+    .swiper {
+      width: 100%;
+      max-width: 600px;
+      min-height: 200px;;
+    }
+  </style>
 
   <!-- Your own styles stay last -->
   <link rel="stylesheet" href="css/style.css">
@@ -24,43 +36,49 @@
       </h1>
 
       <p class="lead mb-4">Local food, makers and music on the waterfront, 6 pm to midnight.</p>
-
-      <a href="#" class="btn btn-warning btn-lg me-2">See the vendors</a>
-      <a href="#" class="btn btn-outline-light btn-lg">Plan your visit</a>
+      <!-- added "hvr-grow" class to enable grow animation to button -->
+      <a href="#" class="btn btn-warning btn-lg me-2 hvr-grow">See the vendors</a>
+      <!-- added "hvr-pulse to enable pulse animation" -->
+      <a href="#" class="btn btn-outline-light btn-lg hvr-pulse">Plan your visit</a>
     </div>
   </header>
 
   <main>
     <section id="vendors" class="py-5">
-      <div class="container">
+      <div class="container-fluid px-3">
         <h2 class="text-center mb-5">What you'll find</h2>
-
-        <div class="row g-4">
-          <div class="col-md-4">
-            <article class="card h-100 text-center">
-              <div class="card-body p-4">
-                <h3 class="h5">Street food</h3>
-                <p class="mb-0">Over 30 vendors serving dumplings, tacos, bannock, gelato and more.</p>
-              </div>
-            </article>
+<!--  swiper classes added in this section to enable carousel with dots pagination  -->
+        <div class="swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <article class="card h-100 text-center">
+                <div class="card-body p-4">
+                  <h3 class="h5">Street food</h3>
+                  <p class="mb-0">Over 30 vendors serving dumplings, tacos, bannock, gelato and more.</p>
+                </div>
+              </article>
+            </div>
+            <div class="swiper-slide">
+              <article class="card h-100 text-center">
+                <div class="card-body p-4">
+                  <h3 class="h5">Local makers</h3>
+                  <p class="mb-0">Prints, ceramics, candles and clothing from artists across the region.</p>
+                </div>
+              </article>
+            </div>
+            <div class="swiper-slide">
+              <article class="card h-100 text-center">
+                <div class="card-body p-4">
+                  <h3 class="h5">Live music</h3>
+                  <p class="mb-0">Two stages with local bands and DJs from 7 pm until close.</p>
+                </div>
+              </article>
+            </div>
           </div>
-          <div class="col-md-4">
-            <article class="card h-100 text-center">
-              <div class="card-body p-4">
-                <h3 class="h5">Local makers</h3>
-                <p class="mb-0">Prints, ceramics, candles and clothing from artists across the region.</p>
-              </div>
-            </article>
-          </div>
-          <div class="col-md-4">
-            <article class="card h-100 text-center">
-              <div class="card-body p-4">
-                <h3 class="h5">Live music</h3>
-                <p class="mb-0">Two stages with local bands and DJs from 7 pm until close.</p>
-              </div>
-            </article>
-          </div>
+          <div class="swiper-pagination"></div>
         </div>
+
+
       </div>
     </section>
 
@@ -93,8 +111,17 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
   <!-- Add your libraries' scripts here -->
-
+   <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
   <!-- Add any setup code your libraries need here, after their scripts -->
+  <script>
+    const swiper = new Swiper('.swiper', {
+      spaceBetween: 24,
+      pagination: {
+        el: ".swiper-pagination",
+        clickable: true
+      }
+    });
+  </script>
 
 </body>
 </html>

@@ -8,6 +8,8 @@ body {
   background-color: var(--market-cream);
 }
 
+
+
 .hero {
   background: linear-gradient(160deg, var(--market-navy) 0%, #2b3f6b 100%);
   padding: 4rem 0;
